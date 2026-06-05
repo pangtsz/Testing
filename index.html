@@ -20,10 +20,10 @@
                         morandi: {
                             gold: '#d4a373',
                             green: '#8da399',
-                            bg1: '#faf7f5', // The Countdown
-                            bg2: '#f1f3f2', // Wedding Details
-                            bg3: '#fcfbfa', // Dress Code
-                            bg4: '#eef0ee', // Awaiting Reply
+                            bg1: '#faf7f5',
+                            bg2: '#f1f3f2',
+                            bg3: '#fcfbfa',
+                            bg4: '#eef0ee',
                         }
                     },
                     fontFamily: {
@@ -37,18 +37,15 @@
     </script>
 
     <style>
-        /* 基礎字體與平滑滾動 */
         body {
             font-family: 'Noto Serif TC', serif;
             color: #4a4a4a;
             -webkit-font-smoothing: antialiased;
         }
         
-        .font-eng {
-            font-family: 'Cormorant Garamond', serif;
-        }
+        .font-eng { font-family: 'Cormorant Garamond', serif; }
+        .nowrap { white-space: nowrap; }
 
-        /* 毛玻璃導覽列 */
         .glass-nav {
             background: rgba(255, 255, 255, 0.65);
             backdrop-filter: blur(12px);
@@ -56,12 +53,6 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.3);
         }
 
-        /* 不自動斷行處理 (極重要) */
-        .nowrap {
-            white-space: nowrap;
-        }
-
-        /* 倒數計時微光卡片 */
         .countdown-card {
             background: rgba(255, 255, 255, 0.95);
             box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.06), 0 4px 6px -4px rgba(0, 0, 0, 0.03);
@@ -76,7 +67,6 @@
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
         }
 
-        /* 垂直細線分隔 */
         .vertical-separator {
             width: 1px;
             background: linear-gradient(to bottom, transparent, rgba(212, 163, 115, 0.3), transparent);
@@ -84,14 +74,12 @@
             margin: 0 16px;
         }
 
-        /* 摺疊面板過渡效果 */
         .accordion-content {
             transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             overflow: hidden;
             max-height: 0;
         }
 
-        /* V-Card 設計 */
         .v-card {
             background: #ffffff;
             border-radius: 16px;
@@ -99,7 +87,6 @@
             border: 1px solid rgba(141, 163, 153, 0.15);
         }
 
-        /* 動態浮現動畫 */
         .fade-in-up {
             opacity: 0;
             transform: translateY(20px);
@@ -110,7 +97,6 @@
             transform: translateY(0);
         }
 
-        /* 表單輸入框聚焦動畫 */
         input:focus, select:focus, textarea:focus {
             box-shadow: 0 1px 0 0 #d4a373;
         }
@@ -126,25 +112,34 @@
         </div>
     </nav>
 
-    <!-- 首頁全螢幕封面 -->
-    <header class="relative w-full h-screen flex items-center justify-center overflow-hidden">
-        <div class="absolute inset-0 w-full h-full">
-            <img src="https://i.postimg.cc/vm9s6JC8/2c40ee40-aa96-4ec4-b11e-3eb3e7f8dd9f.jpg" alt="Kelvin & Fion Cover" class="w-full h-full object-cover object-center scale-105" />
-            <div class="absolute inset-0 bg-black/30"></div>
-            <!-- 柔和漸層以增加文字可讀性 -->
-            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20"></div>
+    <!-- 首頁全螢幕封面 (已修復電腦版模糊問題) -->
+    <header class="relative w-full h-screen flex items-center justify-center overflow-hidden bg-[#1a1a1a]">
+        
+        <!-- 電腦版：模糊背景層 -->
+        <div class="absolute inset-0 w-full h-full hidden md:block">
+            <img src="https://i.postimg.cc/vm9s6JC8/2c40ee40-aa96-4ec4-b11e-3eb3e7f8dd9f.jpg" class="w-full h-full object-cover opacity-40 blur-2xl scale-110" />
         </div>
         
+        <!-- 主圖片 (手機版全螢幕裁切，電腦版完整保留比例置中) -->
+        <div class="absolute inset-0 w-full h-full flex justify-center items-center">
+            <img src="https://i.postimg.cc/vm9s6JC8/2c40ee40-aa96-4ec4-b11e-3eb3e7f8dd9f.jpg" alt="Kelvin & Fion Cover" class="w-full h-full md:w-auto md:max-w-3xl object-cover md:object-contain scale-105 md:scale-100" />
+        </div>
+        
+        <!-- 漸層暗化，確保文字清晰 -->
+        <div class="absolute inset-0 bg-black/20 md:bg-black/10"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20"></div>
+        
+        <!-- 文字區塊 -->
         <div class="relative z-10 text-center px-6 flex flex-col items-center">
-            <h1 class="font-eng text-5xl md:text-7xl text-white tracking-widest mb-6 drop-shadow-md">Kelvin & Fion</h1>
-            <p class="text-white/90 font-light tracking-widest text-sm md:text-base max-w-lg leading-relaxed drop-shadow-sm mb-10">
+            <h1 class="font-eng text-5xl md:text-7xl text-white tracking-widest mb-6 drop-shadow-lg">Kelvin & Fion</h1>
+            <p class="text-white/95 font-light tracking-widest text-sm md:text-base max-w-lg leading-relaxed drop-shadow-md mb-10">
                 這世上總有一些相似的靈魂，<br>跨越風雨，只為在對的時間接住彼此。
             </p>
             <div class="h-[1px] w-12 bg-white/50 mb-6"></div>
-            <p class="font-eng text-white/90 tracking-[0.3em] text-lg">DECEMBER 06, 2026</p>
+            <p class="font-eng text-white/90 tracking-[0.3em] text-lg drop-shadow-md">DECEMBER 06, 2026</p>
         </div>
         
-        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce z-10">
             <svg class="w-6 h-6 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
         </div>
     </header>
@@ -155,25 +150,21 @@
             <h2 class="font-eng text-3xl tracking-[0.2em] text-morandi-green mb-12">THE COUNTDOWN</h2>
             
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-2xl mx-auto">
-                <!-- Days -->
                 <div class="countdown-card flex items-center justify-center p-5">
                     <span id="cd-days" class="font-eng text-4xl text-morandi-gold w-12 text-right">00</span>
                     <div class="vertical-separator"></div>
                     <span class="font-eng text-xs tracking-widest text-gray-400 w-12 text-left">DAYS</span>
                 </div>
-                <!-- Hours -->
                 <div class="countdown-card flex items-center justify-center p-5">
                     <span id="cd-hours" class="font-eng text-4xl text-morandi-gold w-12 text-right">00</span>
                     <div class="vertical-separator"></div>
                     <span class="font-eng text-xs tracking-widest text-gray-400 w-12 text-left">HRS</span>
                 </div>
-                <!-- Minutes -->
                 <div class="countdown-card flex items-center justify-center p-5">
                     <span id="cd-mins" class="font-eng text-4xl text-morandi-gold w-12 text-right">00</span>
                     <div class="vertical-separator"></div>
                     <span class="font-eng text-xs tracking-widest text-gray-400 w-12 text-left">MINS</span>
                 </div>
-                <!-- Seconds -->
                 <div class="countdown-card flex items-center justify-center p-5">
                     <span id="cd-secs" class="font-eng text-4xl text-morandi-gold w-12 text-right">00</span>
                     <div class="vertical-separator"></div>
@@ -189,7 +180,6 @@
             <h2 class="font-eng text-3xl tracking-[0.2em] text-morandi-green mb-12 text-center">WEDDING DETAILS</h2>
             
             <div class="v-card p-8 md:p-12">
-                <!-- 酒店地點 (先顯示) -->
                 <div class="text-center mb-12">
                     <div class="w-10 h-10 mx-auto rounded-full bg-[#f4ece3] text-morandi-gold flex items-center justify-center mb-4">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path></svg>
@@ -204,9 +194,7 @@
 
                 <div class="h-px w-full bg-gradient-to-r from-transparent via-gray-200 to-transparent mb-10"></div>
 
-                <!-- 儀式與午宴時間場地 (簡潔顯示) -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-10 text-center md:text-left mb-10">
-                    <!-- 儀式 -->
                     <div class="flex flex-col items-center md:items-start">
                         <span class="font-eng tracking-widest text-morandi-gold text-sm mb-1">CEREMONY</span>
                         <h4 class="text-lg tracking-widest text-gray-800 mb-2">證婚儀式</h4>
@@ -217,7 +205,6 @@
                             11:00 典禮開始
                         </p>
                     </div>
-                    <!-- 午宴 -->
                     <div class="flex flex-col items-center md:items-start">
                         <span class="font-eng tracking-widest text-morandi-gold text-sm mb-1">BANQUET</span>
                         <h4 class="text-lg tracking-widest text-gray-800 mb-2">婚宴午宴</h4>
@@ -230,7 +217,6 @@
                     </div>
                 </div>
 
-                <!-- 交通指引 (摺疊面板) -->
                 <div class="mt-8 border border-gray-100 rounded-lg overflow-hidden">
                     <button onclick="toggleAccordion()" class="w-full bg-[#f9faf9] hover:bg-[#f3f5f4] transition-colors px-6 py-4 flex justify-between items-center outline-none">
                         <span class="tracking-widest text-sm text-gray-700">交通指引 <span class="font-eng text-xs ml-2 text-morandi-green">TRANSPORTATION</span></span>
@@ -244,7 +230,6 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
@@ -256,19 +241,16 @@
             <p class="text-sm tracking-widest text-gray-500 mb-16">誠摯邀請您穿著以下色系的服裝，與我們共同創造美好的畫面。</p>
             
             <div class="flex flex-wrap justify-center items-center gap-6 md:gap-12">
-                <!-- Beige -->
                 <div class="flex flex-col items-center transform -rotate-3 hover:rotate-0 transition-transform duration-300">
                     <div class="w-20 h-24 md:w-24 md:h-32 bg-[#E6DCC8] rounded-xl shadow-[0_8px_15px_-3px_rgba(0,0,0,0.1)] mb-4 border border-white"></div>
                     <span class="text-sm tracking-widest text-gray-600">米色</span>
                     <span class="font-eng text-xs tracking-widest text-gray-400 mt-1">BEIGE</span>
                 </div>
-                <!-- Dusty Blue -->
                 <div class="flex flex-col items-center transform translate-y-6 rotate-2 hover:rotate-0 transition-transform duration-300">
                     <div class="w-20 h-24 md:w-24 md:h-32 bg-[#A3B5C7] rounded-xl shadow-[0_8px_15px_-3px_rgba(0,0,0,0.1)] mb-4 border border-white"></div>
                     <span class="text-sm tracking-widest text-gray-600">霧藍</span>
                     <span class="font-eng text-xs tracking-widest text-gray-400 mt-1">DUSTY BLUE</span>
                 </div>
-                <!-- Brick Red -->
                 <div class="flex flex-col items-center transform -rotate-2 hover:rotate-0 transition-transform duration-300">
                     <div class="w-20 h-24 md:w-24 md:h-32 bg-[#B36A5E] rounded-xl shadow-[0_8px_15px_-3px_rgba(0,0,0,0.1)] mb-4 border border-white"></div>
                     <span class="text-sm tracking-widest text-gray-600">磚紅</span>
@@ -278,7 +260,7 @@
         </div>
     </section>
 
-    <!-- AWAITING YOUR REPLY 區塊 (Google Form) -->
+    <!-- AWAITING YOUR REPLY 區塊 -->
     <section class="py-24 bg-morandi-bg4 px-4 relative">
         <div class="max-w-2xl mx-auto fade-in-up">
             <h2 class="font-eng text-3xl tracking-[0.2em] text-morandi-green mb-2 text-center">AWAITING YOUR REPLY</h2>
@@ -286,7 +268,6 @@
             
             <div class="v-card p-8 md:p-12 relative overflow-hidden">
                 
-                <!-- 成功提交訊息 (預設隱藏) -->
                 <div id="successMessage" class="hidden absolute inset-0 bg-white/95 backdrop-blur-sm z-20 flex flex-col items-center justify-center text-center p-8">
                     <div class="w-16 h-16 bg-[#f4ece3] rounded-full flex items-center justify-center mb-6 text-morandi-gold">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
@@ -295,39 +276,36 @@
                     <p class="text-gray-600 tracking-widest text-sm">我們已收到您的回覆，期待與您相見！</p>
                 </div>
 
-                <!-- 隱藏的 iframe 用於表單提交 -->
+                <!-- 已修復 submitted 未定義問題 -->
                 <script>window.submitted = false;</script>
                 <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(window.submitted){document.getElementById('successMessage').classList.remove('hidden');}"></iframe>
                 
-                <!-- 表單區塊 -->
                 <form action="https://docs.google.com/forms/d/e/1FAIpQLSd2kHMNXTvqnotdcx1mrk8_Q2Ga1doN3RsTVzDEeek0MQ_c-w/formResponse" method="POST" target="hidden_iframe" onsubmit="window.submitted=true;" class="space-y-8">
                     
-                    <!-- 姓名 -->
                     <div>
                         <label class="block text-sm text-gray-700 tracking-wider mb-2">姓名 <span class="font-eng text-xs text-gray-400 ml-1">NAME</span></label>
                         <input type="text" name="entry.1526762636" required class="w-full border-b border-gray-300 bg-transparent focus:border-morandi-gold outline-none py-2 transition-colors text-gray-800">
                     </div>
 
-                    <!-- 電郵 -->
                     <div>
                         <label class="block text-sm text-gray-700 tracking-wider mb-2">電子郵件 <span class="font-eng text-xs text-gray-400 ml-1">EMAIL</span></label>
                         <input type="email" name="entry.1255014309" required class="w-full border-b border-gray-300 bg-transparent focus:border-morandi-gold outline-none py-2 transition-colors text-gray-800">
                     </div>
 
-                    <!-- 關係 -->
+                    <!-- ⚠️極重要：這裡的 value 必須與 Google Form 的選項完全一致 -->
                     <div>
                         <label class="block text-sm text-gray-700 tracking-wider mb-2">與新人的關係 <span class="font-eng text-xs text-gray-400 ml-1">RELATIONSHIP</span></label>
                         <select name="entry.412367169" required class="w-full border-b border-gray-300 bg-transparent focus:border-morandi-gold outline-none py-2 transition-colors text-gray-800 appearance-none">
                             <option value="" disabled selected>請選擇...</option>
-                            <option value="男方親戚">男方親戚</option>
                             <option value="男方好友">男方好友</option>
+                            <option value="男方親戚">男方親戚</option>
+                            <option value="女方好友">女方好友</option> <!-- 如果Google表單有Emoji，請手動加上去 -->
                             <option value="女方親戚">女方親戚</option>
-                            <option value="女方好友">女方好友</option>
                             <option value="共同好友">共同好友</option>
                         </select>
+                        <p class="text-[10px] text-gray-400 mt-1">* 提示：如果提交失敗，請檢查選項字眼是否與Google表單100%相同</p>
                     </div>
 
-                    <!-- 人數同行顯示 -->
                     <div class="grid grid-cols-2 gap-6">
                         <div>
                             <label class="block text-sm text-gray-700 tracking-wider mb-2">儀式參加人數 <span class="font-eng text-xs text-gray-400 block mt-1">CEREMONY PAX</span></label>
@@ -339,40 +317,35 @@
                         </div>
                     </div>
 
-                    <!-- 智能隱藏區塊 (當午宴人數 > 0 時顯示) -->
                     <div id="conditionalFields" class="hidden space-y-8 animate-fade-in pt-4 border-t border-gray-100">
-                        <!-- 飲食需求 -->
+                        
+                        <!-- ⚠️極重要：這裡的 value 必須與 Google Form 完全一致 -->
                         <div>
                             <label class="block text-sm text-gray-700 tracking-wider mb-2">飲食需求 <span class="font-eng text-xs text-gray-400 ml-1">DIETARY</span></label>
                             <select name="entry.1838579618" class="w-full border-b border-gray-300 bg-transparent focus:border-morandi-gold outline-none py-2 transition-colors text-gray-800 appearance-none">
                                 <option value="" disabled selected>請選擇...</option>
-                                <option value="一般">一般</option>
+                                <option value="葷食（一般）">葷食（一般）</option>
                                 <option value="素食">素食</option>
-                                <option value="不吃牛">不吃牛</option>
-                                <option value="食物敏感（請於備註填寫）">食物敏感（請於備註填寫）</option>
+                                <option value="其他過敏">其他過敏</option>
                             </select>
                         </div>
 
-                        <!-- 兒童座椅 -->
+                        <!-- ⚠️極重要：這裡的 value 必須與 Google Form 完全一致 -->
                         <div>
                             <label class="block text-sm text-gray-700 tracking-wider mb-2">需要兒童椅嗎？ <span class="font-eng text-xs text-gray-400 ml-1">BABY CHAIR</span></label>
                             <select name="entry.1003120395" class="w-full border-b border-gray-300 bg-transparent focus:border-morandi-gold outline-none py-2 transition-colors text-gray-800 appearance-none">
                                 <option value="" disabled selected>請選擇...</option>
+                                <option value="需要">需要</option> <!-- 這是從您的網址抓出來的正確選項 -->
                                 <option value="不需要">不需要</option>
-                                <option value="需要 1 張">需要 1 張</option>
-                                <option value="需要 2 張">需要 2 張</option>
-                                <option value="需要 3 張或以上（請於備註填寫）">需要 3 張或以上（請於備註填寫）</option>
                             </select>
                         </div>
                     </div>
 
-                    <!-- 祝福語 -->
                     <div>
                         <label class="block text-sm text-gray-700 tracking-wider mb-2">給新人的祝福/備註 <span class="font-eng text-xs text-gray-400 ml-1">WISHES / REMARKS</span></label>
                         <textarea name="entry.648262490" rows="3" class="w-full border-b border-gray-300 bg-transparent focus:border-morandi-gold outline-none py-2 transition-colors text-gray-800 resize-none"></textarea>
                     </div>
 
-                    <!-- 提交按鈕 -->
                     <div class="pt-4 text-center">
                         <button type="submit" class="bg-morandi-green hover:bg-[#7a9287] text-white font-eng tracking-[0.2em] px-12 py-4 rounded-full transition-all shadow-lg shadow-morandi-green/30 hover:shadow-morandi-green/50 w-full sm:w-auto text-sm">
                             SUBMIT REPLY
@@ -392,7 +365,6 @@
 
     <!-- JavaScript 邏輯區 -->
     <script>
-        // 1. 倒數計時器邏輯
         const countdownDate = new Date("Dec 06, 2026 10:00:00").getTime();
 
         const updateCountdown = setInterval(function() {
@@ -410,17 +382,15 @@
 
             const days = Math.floor(distance / (1000 * 60 * 60 * 24));
             const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const minutes = Math.floor((distance % (1000 * 60)) / (1000 * 60));
             const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-            // 確保雙位數顯示
             document.getElementById("cd-days").innerText = days.toString().padStart(2, '0');
             document.getElementById("cd-hours").innerText = hours.toString().padStart(2, '0');
             document.getElementById("cd-mins").innerText = minutes.toString().padStart(2, '0');
             document.getElementById("cd-secs").innerText = seconds.toString().padStart(2, '0');
         }, 1000);
 
-        // 2. 摺疊面板 (交通指引)
         function toggleAccordion() {
             const content = document.getElementById('transportContent');
             const icon = document.getElementById('accordionIcon');
@@ -434,7 +404,6 @@
             }
         }
 
-        // 3. 智能表單邏輯 (監聽午宴參加人數)
         const banquetInput = document.getElementById('banquetPaxInput');
         const conditionalFields = document.getElementById('conditionalFields');
         
@@ -442,21 +411,16 @@
             const value = parseInt(e.target.value) || 0;
             if (value > 0) {
                 conditionalFields.classList.remove('hidden');
-                // 為了讓動畫生效，延遲一點點設置 opacity
-                setTimeout(() => {
-                    conditionalFields.style.opacity = '1';
-                }, 10);
+                setTimeout(() => { conditionalFields.style.opacity = '1'; }, 10);
             } else {
                 conditionalFields.classList.add('hidden');
                 conditionalFields.style.opacity = '0';
                 
-                // 清空選項值
                 const selects = conditionalFields.querySelectorAll('select');
                 selects.forEach(select => select.value = "");
             }
         });
 
-        // 4. 滾動淡入動畫觀測器
         const observerOptions = {
             root: null,
             rootMargin: '0px',
